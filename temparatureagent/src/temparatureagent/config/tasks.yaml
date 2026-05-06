@@ -1,0 +1,7 @@
+research_task:
+  description: >
+    Conduct a thorough research about the weather in {city}.
+  expected_output: >
+    just given the temperature of {city}
+  agent: researcher
+  output_file: output/report.md

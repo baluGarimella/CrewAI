@@ -1,0 +1,1 @@
+The current temperature in Dornipadu is approximately 34°C.
