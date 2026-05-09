@@ -1,0 +1,25 @@
+[project]
+name = "meetingpoints"
+version = "0.1.0"
+description = "meetingpoints using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools]==1.14.4",
+    "openai"
+]
+
+[project.scripts]
+meetingpoints = "meetingpoints.main:run"
+run_crew = "meetingpoints.main:run"
+train = "meetingpoints.main:train"
+replay = "meetingpoints.main:replay"
+test = "meetingpoints.main:test"
+run_with_trigger = "meetingpoints.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
