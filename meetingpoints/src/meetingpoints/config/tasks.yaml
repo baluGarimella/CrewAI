@@ -11,10 +11,42 @@ transcription_task :
 conversion_points_task:
   description: >
     1. Review the transcript produced by the transcription_specialist agent.
-    2. Identify the main conversion points, including key actions, decisions,
-       requests, outcomes, and follow-up items.
-    3. Present the result as a concise, easy-to-scan list of bullet points.
+    2. Extract the 'Key Meeting Points': Summarize the main topics discussed (e.g., portfolio review, mortgage inquiry, risk tolerance update).
+    3. Identify 'Client Questions': List every specific question asked by the client, including technical queries about products or processes.  expected_output: >
+    
+    ### Examples of expected behavior:
+    Example 1:
+    Input: "
+    Relationship manager: Hello sir, I'm here to discuss your account with us.
+    Client: Hi, I wanted to review my revenue growth for previous quarter and how much cash I received from dividends.
+    Relationship manager: Sure, you business perfomred well in previous quarter with strong revenue growth. you accumulated 800k cash from dividends and business income.Do you have any idea in your mind to invest the income?
+    Client: Yes, I want to increase my sustainable european equity exposure, particularly in technology and green energy.
+    Relationship manager: That's a great choice, we have some excellent options in those sectors. Would you like me to provide more details on those?
+    Client: Yes, please. Also, I have a question about my risk tolerance. Can you help me with that?
+    Relationship manager: Absolutely, we can assess your risk tolerance and adjust your portfolio accordingly.
+    Client: I'm interested in a fixed-rate mortgage. Also, can you tell me about the current interest rates?
+    Relationship manager: Our fixed-rate mortgages currently start at 3.5% for a 30-year term. Would you like me to provide more details on that?
+    Client: Yes, please. Also, I have a question about my risk tolerance. Can you help me with that?
+    Relationship manager: Absolutely, we can assess your risk tolerance and adjust your portfolio accordingly.
+    "
+    Output: "
+    Main Discussion Points:
+    Client business performed well in H1 2026 with strong revenue growth . He had accumalted 800k cash 
+    from dividents and business income which he wanted to deploy.
+    His preference was to increase sustainable european equity exposure, particulary in tecnoogy and freen energy.
+    Client Questions:
+    - What are the current interest rates for fixed-rate mortgages?
+    - Can you help me with assessing my risk tolerance?
+    - Do you have a specific type of mortgage in mind?
+    "
   expected_output: >
-    The main conversion points from the transcript, presented as concise bullet points
-    that capture the most important takeaways from the meeting.
+    A structured report containing Main Discussion Points and Client Questions, formatted as follows:
+    Main Discussion Points:
+    Client business performed well in H1 2026 with strong revenue growth . He had accumalted 800k cash 
+    from dividents and business income which he wanted to deploy.
+    His preference was to increase sustainable european equity exposure, particulary in tecnoogy and freen energy.
+    Client Questions:
+    - What are the current interest rates for fixed-rate mortgages?
+    - Can you help me with assessing my risk tolerance?
+    - Do you have a specific type of mortgage in mind?
   agent: conversion_points_specialist
